@@ -1,0 +1,97 @@
+/* As mesmas cores, letras e traços do Planner. */
+@font-face{font-family:News;src:url(letras/newsreader.woff2) format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:News;font-style:italic;src:url(letras/newsreader-italico.woff2) format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:Hanken;src:url(letras/hanken.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{--grega:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 9'%3E%3Cpath d='M0 8.500H16M1.500 8.500V.5H13.500V5.500H6V3H9.500' fill='none' stroke='%23b3945a'/%3E%3C/svg%3E");--night:#071a1f;--surface:#0b252b;--raised:#12333a;--ink:#e8eeea;--muted:#a3b8b6;--gold:#d9b66f;--pale:#f0ddb0;--brass:#b3945a;--edge:#6f8c8b;--rule:#2e474b;--lado:clamp(20px,5vw,88px);--serif:News,Georgia,serif;color-scheme:dark;scroll-behavior:smooth;scroll-padding-top:24px}
+*{box-sizing:border-box;margin:0}
+body{background:var(--night);color:var(--ink);font:400 17px/1.6 Hanken,sans-serif;-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:center/cover url(imagens/ceu.webp)}
+a{color:var(--pale);text-decoration-color:var(--edge);text-underline-offset:4px}
+a:hover{text-decoration-color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:4px}
+::selection{background:var(--gold);color:var(--night)}
+img{display:block;max-width:100%;height:auto}
+b{font-weight:600}
+h1,h2,.marca{font-family:var(--serif);font-weight:300;letter-spacing:-.03em;text-wrap:balance}
+h1{font-size:clamp(46px,5.4vw,84px);line-height:.98}
+h1 em{display:block;color:var(--pale)}
+h2{font-size:clamp(34px,3.4vw,52px);line-height:1.05}
+h3{font:400 24px/1.25 var(--serif);letter-spacing:-.01em}
+.guia{color:var(--muted);font-size:19px;line-height:1.55;max-width:34em;text-wrap:pretty}
+.pular{position:absolute;left:-999px;top:8px;padding:10px 16px;background:var(--gold);color:var(--night);z-index:9}
+.pular:focus{left:8px}
+.so-leitor{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+
+.alto{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:84px;padding:0 var(--lado)}
+.marca{font-size:24px;font-weight:400;color:var(--ink);text-decoration:none;white-space:nowrap}
+.marca i{color:var(--pale)}
+nav{display:flex;gap:clamp(8px,2vw,28px)}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;color:var(--muted);text-decoration:none;font-size:15px}
+nav a:hover{color:var(--ink)}
+
+/* A capa: o relógio inteiro, solto no céu da página. */
+.capa{display:grid;grid-template-columns:minmax(0,600px) minmax(0,1fr);gap:clamp(32px,4vw,72px);align-items:center;padding:clamp(8px,2vh,32px) var(--lado) clamp(64px,10vh,120px)}
+.capa-texto>.guia{margin:24px 0 32px}
+.capa-foto{justify-self:end;width:min(100%,760px);border-radius:50%}
+.baixar{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.baixar a{display:flex;flex-direction:column;justify-content:center;min-height:76px;padding:12px 18px;border:1px solid var(--edge);border-radius:8px;color:var(--ink);text-decoration:none;transition:background 200ms,border-color 200ms}
+.baixar b{font-size:17px;line-height:1.35}
+.baixar span{color:var(--muted);font-size:14px;line-height:1.4}
+.baixar a[href]:hover{background:var(--raised);border-color:var(--gold)}
+.baixar a:not([href]){border-style:dashed;border-color:var(--rule)}
+.baixar a:not([href]) b{color:var(--muted);font-weight:500}
+.baixar .seu{order:-1;background:var(--gold);border-color:var(--gold);color:var(--night)}
+.baixar .seu span{color:#2b3a32}
+.baixar .seu[href]:hover{background:var(--pale);border-color:var(--pale)}
+.nota{margin-top:20px;color:var(--muted);font-size:15px}
+
+.dentro{display:grid;gap:clamp(56px,9vh,104px);padding:0 var(--lado) clamp(72px,12vh,140px)}
+.dentro figure{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+.dentro figure:nth-child(2){grid-template-columns:minmax(0,1fr) minmax(0,1.9fr)}
+.dentro figure:nth-child(2) img{order:2}
+.dentro img{border:1px solid var(--rule);border-radius:14px}
+.dentro p{margin-top:14px;color:var(--muted);max-width:30em}
+
+.instalar,.celular{padding:clamp(56px,9vh,104px) var(--lado);background:var(--grega) 0 0/16px 9px repeat-x}
+.instalar>h2{margin-bottom:28px}
+.instalar article{display:grid;grid-template-columns:minmax(120px,1fr) minmax(0,3fr);gap:8px 32px;padding:28px 0;border-top:1px solid var(--rule);scroll-margin-top:24px}
+.instalar article h3{font-size:28px;font-weight:300}
+.instalar ol{display:grid;gap:10px;padding-left:22px;max-width:44em}
+.instalar li::marker,.saber li::marker{color:var(--brass)}
+.instalar article p{color:var(--muted);max-width:44em}
+
+.celular-abre{display:grid;gap:18px;margin-bottom:48px}
+.passos{list-style:none;counter-reset:p;padding:0;display:grid;max-width:1080px}
+.passos>li{counter-increment:p;position:relative;padding:0 0 48px 72px}
+/* A órbita que liga um passo ao outro. */
+.passos>li::before{content:counter(p);position:absolute;left:0;top:-6px;display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--brass);border-radius:50%;background:var(--night);color:var(--pale);font:400 21px/1 var(--serif)}
+.passos>li:not(:last-child)::after{content:"";position:absolute;left:22px;top:46px;bottom:14px;border-left:1px solid var(--rule)}
+.passos p{margin-top:12px;color:var(--muted);max-width:40em}
+.passos p b{color:var(--ink)}
+.com-foto{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:clamp(24px,4vw,64px);align-items:start}
+.com-foto img{border:1px solid var(--rule);border-radius:12px;background:var(--surface)}
+.celular{position:relative}
+.aparelho{position:absolute;top:clamp(56px,9vh,104px);right:var(--lado);width:clamp(220px,20vw,290px);border:1px solid var(--rule);border-radius:28px}
+.botao{display:inline-flex;align-items:center;min-height:44px;margin:4px 8px 4px 0;padding:0 18px;border:1px solid var(--edge);border-radius:8px;background:none;color:var(--pale);font:600 15px/1 Hanken,sans-serif;text-decoration:none;cursor:pointer;transition:background 200ms,border-color 200ms}
+.botao:hover{background:var(--raised);border-color:var(--gold)}
+.copia{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+code{padding:9px 14px;border:1px solid var(--rule);border-radius:8px;background:var(--surface);color:var(--ink);font:500 15px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+summary{display:inline-flex;align-items:center;min-height:44px;color:var(--muted);cursor:pointer;font-size:15px}
+summary:hover{color:var(--ink)}
+pre{max-height:300px;overflow:auto;padding:16px;border:1px solid var(--rule);border-radius:8px;background:var(--surface);color:var(--muted);font:13px/1.55 ui-monospace,Consolas,monospace}
+.saber{max-width:1080px;margin-top:8px;padding:28px 0 0 72px;border-top:1px solid var(--rule)}
+.saber ul{display:grid;gap:12px;margin-top:16px;padding-left:20px;color:var(--muted);max-width:44em}
+.saber b{color:var(--ink)}
+footer{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:32px var(--lado) 48px;border-top:1px solid var(--rule)}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+
+@media(max-width:1080px){.capa{grid-template-columns:minmax(0,1fr)}.capa-foto{justify-self:center;width:min(100%,600px)}.capa-texto{max-width:680px}}
+@media(max-width:760px){
+  body{font-size:16px}.guia{font-size:17px}.alto{min-height:68px}nav a:first-child{display:none}
+  .dentro figure,.dentro figure:nth-child(2),.com-foto{grid-template-columns:minmax(0,1fr)}.dentro figure:nth-child(2) img{order:0}
+  .aparelho{position:static;width:210px;margin:0 auto 48px}
+  .instalar article{grid-template-columns:minmax(0,1fr)}
+  .passos>li{padding-left:56px}.passos>li::before{width:38px;height:38px;font-size:18px}.passos>li:not(:last-child)::after{left:19px;top:40px}.saber{padding-left:0}
+}
+@media(max-width:460px){.baixar{grid-template-columns:1fr}.baixar a{min-height:68px}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}

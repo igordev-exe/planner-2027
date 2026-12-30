@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'">
+<title>Planner 2027</title>
+<meta name="description" content="Agenda, metas, hábitos e notas num mapa do céu. Gratuito, sem conta, e os dados ficam no seu computador.">
+<meta name="theme-color" content="#071a1f">
+<meta property="og:title" content="Planner 2027">
+<meta property="og:description" content="Agenda, metas, hábitos e notas num mapa do céu. Gratuito e sem conta.">
+<link rel="icon" href="imagens/icone.png">
+<link rel="preload" href="letras/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="pagina.css">
+</head>
+<body>
+<a class="pular" href="#baixar">Ir para os downloads</a>
+<header class="alto">
+  <a class="marca" href="#inicio">Planner <i>2027</i></a>
+  <nav aria-label="Partes da página"><a href="#instalar">Instalar</a><a href="#celular">Conectar o celular</a></nav>
+</header>
+
+<main id="inicio">
+  <section class="capa">
+    <div class="capa-texto">
+      <h1>O seu ano <em>num mapa do céu</em></h1>
+      <p class="guia">Agenda, metas, hábitos e notas no mesmo lugar. É gratuito, não pede conta, e os seus dados ficam no seu computador.</p>
+      <div class="baixar" id="baixar">
+        <a data-sistema="windows" href="https://github.com/igordev-exe/planner-2027/releases/latest/download/Instalar-Planner-2027.exe"><b>Baixar para Windows</b><span>Windows 10 ou 11, 113 MB</span></a>
+        <a data-sistema="mac" ><b>Planner para Mac</b><span>Em breve</span></a>
+        <a data-sistema="android" href="https://github.com/igordev-exe/planner-2027/releases/latest/download/planner-2027.apk"><b>Baixar para Android</b><span>Android 8 ou mais novo, 3 MB</span></a>
+        <a data-sistema="iphone" href="#iphone"><b>Usar no iPhone</b><span>Vai para a tela de início, sem App Store</span></a>
+      </div>
+      <p class="nota">Comece pelo computador. O celular mostra e anota o que está no Planner de lá.</p>
+    </div>
+    <img class="capa-foto" src="imagens/atlas.webp" width="1200" height="1200" alt="O Atlas: um relógio de 24 horas com o sol no centro e seis pilares da vida em volta, cada um representado por um bicho." fetchpriority="high">
+  </section>
+
+  <section class="dentro" aria-label="Por dentro do Planner">
+    <figure><img src="imagens/cosmos.webp" width="1800" height="1075" loading="lazy" alt="O Cosmos: cada pilar é um planeta em órbita do sol."><figcaption><h2>As notas viram céu</h2><p>Cada pilar da sua vida é um planeta. O que você anota gira em volta dele e perde brilho quando pede revisão.</p></figcaption></figure>
+    <figure><img src="imagens/semana.webp" width="1800" height="1075" loading="lazy" alt="A Semana: grade de segunda a domingo com os horários e as tarefas esperando um lugar."><figcaption><h2>A semana mostra o que cabe</h2><p>O Planner conta as horas que sobram até domingo e encaixa as tarefas nelas.</p></figcaption></figure>
+  </section>
+
+  <section class="instalar" id="instalar">
+    <h2>Depois de baixar</h2>
+    <article id="windows"><h3>Windows</h3><ol>
+      <li>Abra <b>Instalar-Planner-2027.exe</b>.</li>
+      <li>Se aparecer “O Windows protegeu o computador”, clique em <b>Mais informações</b> e em <b>Executar assim mesmo</b>. O aviso existe porque o programa não tem a assinatura digital, que é paga.</li>
+      <li>O Planner abre sozinho. Cinco perguntas montam o seu, e dá para pular qualquer uma.</li></ol></article>
+    <article id="mac"><h3>Mac</h3><p>A versão para Mac está sendo preparada.</p></article>
+    <article id="android"><h3>Android</h3><ol>
+      <li>Primeiro, <a href="#celular">conecte o celular</a>. São uns dez minutos, uma vez só.</li>
+      <li>O jeito mais rápido é pelo navegador: leia o código QR do Planner, abra o menu do Chrome e toque em <b>Adicionar à tela inicial</b>.</li>
+      <li>Para ter também os widgets, <a href="https://github.com/igordev-exe/planner-2027/releases/latest/download/planner-2027.apk">baixe o aplicativo</a> e abra o arquivo. Se o Android perguntar, permita a instalação pelo navegador e confirme. O aviso aparece porque o aplicativo não vem da Play Store.</li></ol></article>
+    <article id="iphone"><h3>iPhone</h3><ol>
+      <li>Primeiro, <a href="#celular">conecte o celular</a>. São uns dez minutos, uma vez só.</li>
+      <li>Aponte a câmera para o código QR do Planner e abra no <b>Safari</b>.</li>
+      <li>Toque em <b>Compartilhar</b> e em <b>Adicionar à Tela de Início</b>.</li>
+      <li>Quer widgets? Instale o <a href="https://apps.apple.com/app/scriptable/id1405459188">Scriptable</a>, baixe o <a href="https://github.com/igordev-exe/planner-2027/releases/latest/download/Planner.js">Planner.js</a> e abra com ele.</li></ol></article>
+  </section>
+
+  <section class="celular" id="celular">
+    <div class="celular-abre"><h2>Conectar o celular</h2>
+      <p class="guia">O celular não enxerga o seu computador. No meio fica uma cópia da agenda, guardada numa conta gratuita só sua, no Supabase. Faça estes passos no computador, com o Planner aberto.</p></div>
+    <img class="aparelho" src="imagens/celular.webp" width="600" height="1221" loading="lazy" alt="A tela Hoje no celular, com o que falta do dia e os próximos horários.">
+    <ol class="passos">
+      <li><h3>Crie a sua conta</h3>
+        <p>Entre no Supabase e crie um projeto. O nome pode ser <b>planner</b>, e a região, <b>South America (São Paulo)</b>. Ele pede uma senha para o banco: clique em <b>Generate a password</b>, você não vai precisar dela. Escolha o plano gratuito, que não pede cartão.</p>
+        <p><a class="botao" href="https://supabase.com/dashboard/new" target="_blank" rel="noopener">Abrir o Supabase</a></p></li>
+      <li><h3>Prepare o lugar da cópia</h3>
+        <p>Copie o texto abaixo, abra o SQL Editor, cole e clique em <b>Run</b>. Quando der certo, aparece <b>Success</b>. Se ele avisar que o comando pode apagar algo, confirme: o texto só troca regras criadas por ele mesmo.</p>
+        <p><button class="botao" type="button" data-copiar="#sql">Copiar o texto</button> <a class="botao" href="https://supabase.com/dashboard/project/_/sql/new" target="_blank" rel="noopener">Abrir o SQL Editor</a></p>
+        <details><summary>Ver o texto antes de copiar</summary><pre id="sql" tabindex="0">-- Cole isto uma vez no "SQL Editor" do seu projeto no Supabase e clique em Run.
+-- Cria uma tabela com uma única linha por pessoa: a cópia de leitura do Planner.
+create table if not exists public.copias (
+  dono uuid primary key default auth.uid() references auth.users (id) on delete cascade,
+  dados jsonb not null check (octet_length(dados::text) &lt; 3000000),
+  atualizado_em timestamptz not null default now()
+);
+
+alter table public.copias enable row level security;
+alter table public.copias force row level security;
+
+-- Quem não entrou não vê nada. Quem entrou só vê e grava a própria linha.
+revoke all on public.copias from anon, authenticated;
+grant select, insert, update, delete on public.copias to authenticated;
+
+drop policy if exists "ver a propria copia" on public.copias;
+drop policy if exists "criar a propria copia" on public.copias;
+drop policy if exists "atualizar a propria copia" on public.copias;
+drop policy if exists "apagar a propria copia" on public.copias;
+create policy "ver a propria copia" on public.copias for select to authenticated using ((select auth.uid()) = dono);
+create policy "criar a propria copia" on public.copias for insert to authenticated with check ((select auth.uid()) = dono);
+create policy "atualizar a propria copia" on public.copias for update to authenticated using ((select auth.uid()) = dono) with check ((select auth.uid()) = dono);
+create policy "apagar a propria copia" on public.copias for delete to authenticated using ((select auth.uid()) = dono);
+
+-- Fila de pedidos curtos vindos do celular (rascunho, tarefa, revisão de cartão, sono, gasto ou conversa).
+-- O computador recolhe, aplica nas regras locais e apaga cada linha.
+create table if not exists public.pedidos (
+  id text primary key check (char_length(id) between 6 and 64),
+  dono uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  dados jsonb not null check (octet_length(dados::text) &lt; 8000),
+  criado_em timestamptz not null default now()
+);
+
+alter table public.pedidos enable row level security;
+alter table public.pedidos force row level security;
+
+revoke all on public.pedidos from anon, authenticated;
+grant select, insert, delete on public.pedidos to authenticated;
+
+drop policy if exists "ver os proprios pedidos" on public.pedidos;
+drop policy if exists "criar os proprios pedidos" on public.pedidos;
+drop policy if exists "apagar os proprios pedidos" on public.pedidos;
+create policy "ver os proprios pedidos" on public.pedidos for select to authenticated using ((select auth.uid()) = dono);
+create policy "criar os proprios pedidos" on public.pedidos for insert to authenticated with check ((select auth.uid()) = dono);
+create policy "apagar os proprios pedidos" on public.pedidos for delete to authenticated using ((select auth.uid()) = dono);</pre></details></li>
+      <li><h3>Crie a entrada do celular</h3>
+        <p>Clique em <b>Add user</b> e em <b>Create new user</b>. Ponha o seu e-mail e uma senha nova, só para isto, e deixe <b>Auto Confirm User</b> marcado.</p>
+        <p><a class="botao" href="https://supabase.com/dashboard/project/_/auth/users" target="_blank" rel="noopener">Abrir os usuários</a></p></li>
+      <li class="com-foto"><div><h3>Conte ao Planner onde fica</h3>
+        <p>No Supabase, o botão <b>Connect</b>, no alto, mostra o endereço do projeto e a chave <b>publishable</b>.</p>
+        <p>No Planner, abra <b>Ajustes</b>, desça até <b>Celular</b> e clique em <b>Ligar o celular</b>. Cole os dois, ponha o e-mail e a senha do passo anterior e clique em <b>Ligar</b>.</p>
+        <p>A chave que começa com <b>sb_secret</b> é só sua. Ela nunca entra aqui, e o Planner recusa se você colar.</p>
+        <p><a class="botao" href="https://supabase.com/dashboard/project/_?showConnect=true" target="_blank" rel="noopener">Abrir o Connect</a></p></div>
+        <img src="imagens/ligar.webp" width="720" height="709" loading="lazy" alt="Os quatro campos em Ajustes, Celular: endereço do projeto, chave pública, e-mail e senha do usuário."></li>
+      <li><h3>Faça o código QR aparecer</h3>
+        <p>Ainda em <b>Celular</b>, cole este endereço em <b>Endereço do site do celular</b>:</p>
+        <p class="copia"><code id="site">https://igordev-exe.github.io/planner-celular/</code> <button class="botao" type="button" data-copiar="#site">Copiar</button></p></li>
+      <li><h3>Aponte a câmera do celular</h3>
+        <p>Abra o link que aparece e entre com o e-mail e a senha do passo 3. No iPhone, use o Safari e toque em <b>Compartilhar</b>, <b>Adicionar à Tela de Início</b>. No Android, use o menu do Chrome, <b>Adicionar à tela inicial</b>.</p>
+        <p>Pronto. O que você anotar no celular chega ao Planner quando ele estiver aberto no computador.</p></li>
+    </ol>
+    <div class="saber"><h3>Bom saber</h3><ul>
+      <li><b>Parou de atualizar?</b> O Supabase gratuito pausa projetos com pouco uso por uma semana. Entre no site deles e reative com um clique.</li>
+      <li><b>O que vai para a nuvem:</b> a agenda, os pilares, as metas e os cartões do dia. Diário, notas e as páginas da Vida ficam no computador. O que você anota no celular passa por lá e some quando o computador recolhe.</li>
+      <li><b>Um pilar é particular?</b> Toque nele em Ajustes, Celular. No telefone, o horário dele aparece só como “Ocupado”.</li></ul></div>
+  </section>
+</main>
+<footer><span class="marca">Planner <i>2027</i></span><a href="#baixar">Voltar aos downloads</a></footer>
+<p class="so-leitor" role="status" id="aviso"></p>
+<script src="pagina.js" defer></script>
+</body>
+</html>
