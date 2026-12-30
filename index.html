@@ -27,7 +27,7 @@
       <p class="guia">Agenda, metas, hábitos e notas no mesmo lugar. É gratuito, não pede conta, e os seus dados ficam no seu computador.</p>
       <div class="baixar" id="baixar">
         <a data-sistema="windows" href="https://github.com/igordev-exe/planner-2027/releases/latest/download/Instalar-Planner-2027.exe"><b>Baixar para Windows</b><span>Windows 10 ou 11, 113 MB</span></a>
-        <a data-sistema="mac" ><b>Planner para Mac</b><span>Em breve</span></a>
+        <a data-sistema="mac" href="https://github.com/igordev-exe/planner-2027/releases/latest/download/Planner-2027.dmg"><b>Baixar para Mac</b><span>macOS 13 ou mais novo, 234 MB</span></a>
         <a data-sistema="android" href="https://github.com/igordev-exe/planner-2027/releases/latest/download/planner-2027.apk"><b>Baixar para Android</b><span>Android 8 ou mais novo, 3 MB</span></a>
         <a data-sistema="iphone" href="#iphone"><b>Usar no iPhone</b><span>Vai para a tela de início, sem App Store</span></a>
       </div>
@@ -47,7 +47,7 @@
       <li>Abra <b>Instalar-Planner-2027.exe</b>.</li>
       <li>Se aparecer “O Windows protegeu o computador”, clique em <b>Mais informações</b> e em <b>Executar assim mesmo</b>. O aviso existe porque o programa não tem a assinatura digital, que é paga.</li>
       <li>O Planner abre sozinho. Cinco perguntas montam o seu, e dá para pular qualquer uma.</li></ol></article>
-    <article id="mac"><h3>Mac</h3><p>A versão para Mac está sendo preparada.</p></article>
+    <article id="mac"><h3>Mac</h3><ol><li>Abra <b>Planner-2027.dmg</b> e arraste o Planner para <b>Aplicativos</b>.</li><li>Abra o Planner uma vez. O Mac vai bloquear, porque o programa não tem a assinatura da Apple, que é paga.</li><li>Vá em <b>Ajustes do Sistema</b>, <b>Privacidade e Segurança</b>, desça até o fim e clique em <b>Abrir Mesmo Assim</b>. Só precisa na primeira vez.</li></ol></article>
     <article id="android"><h3>Android</h3><ol>
       <li>Primeiro, <a href="#celular">conecte o celular</a>. São uns dez minutos, uma vez só.</li>
       <li>O jeito mais rápido é pelo navegador: leia o código QR do Planner, abra o menu do Chrome e toque em <b>Adicionar à tela inicial</b>.</li>
@@ -65,7 +65,7 @@
     <img class="aparelho" src="imagens/celular.webp" width="600" height="1221" loading="lazy" alt="A tela Hoje no celular, com o que falta do dia e os próximos horários.">
     <ol class="passos">
       <li><h3>Crie a sua conta</h3>
-        <p>Entre no Supabase e crie um projeto. O nome pode ser <b>planner</b>, e a região, <b>South America (São Paulo)</b>. Ele pede uma senha para o banco: clique em <b>Generate a password</b>, você não vai precisar dela. Escolha o plano gratuito, que não pede cartão.</p>
+        <p>Entre no Supabase e crie um projeto. O nome pode ser <b>planner</b>, e a região, <b>South America (São Paulo)</b>. Ele pede uma senha para o banco: clique em <b>Generate a password</b> e siga em frente. O Planner nunca pede essa senha. Escolha o plano gratuito, que não pede cartão.</p>
         <p><a class="botao" href="https://supabase.com/dashboard/new" target="_blank" rel="noopener">Abrir o Supabase</a></p></li>
       <li><h3>Prepare o lugar da cópia</h3>
         <p>Copie o texto abaixo, abra o SQL Editor, cole e clique em <b>Run</b>. Quando der certo, aparece <b>Success</b>. Se ele avisar que o comando pode apagar algo, confirme: o texto só troca regras criadas por ele mesmo.</p>
@@ -116,14 +116,19 @@ create policy "ver os proprios pedidos" on public.pedidos for select to authenti
 create policy "criar os proprios pedidos" on public.pedidos for insert to authenticated with check ((select auth.uid()) = dono);
 create policy "apagar os proprios pedidos" on public.pedidos for delete to authenticated using ((select auth.uid()) = dono);</pre></details></li>
       <li><h3>Crie a entrada do celular</h3>
-        <p>Clique em <b>Add user</b> e em <b>Create new user</b>. Ponha o seu e-mail e uma senha nova, só para isto, e deixe <b>Auto Confirm User</b> marcado.</p>
+        <p>Clique em <b>Add user</b> e em <b>Create new user</b>. Ponha o seu e-mail, invente uma senha e deixe <b>Auto Confirm User</b> marcado.</p>
+        <p>Essa senha é só do Planner. Se você entra no Supabase com o GitHub ou o Google, nada muda: crie este usuário do mesmo jeito.</p>
         <p><a class="botao" href="https://supabase.com/dashboard/project/_/auth/users" target="_blank" rel="noopener">Abrir os usuários</a></p></li>
       <li class="com-foto"><div><h3>Conte ao Planner onde fica</h3>
-        <p>No Supabase, o botão <b>Connect</b>, no alto, mostra o endereço do projeto e a chave <b>publishable</b>.</p>
-        <p>No Planner, abra <b>Ajustes</b>, desça até <b>Celular</b> e clique em <b>Ligar o celular</b>. Cole os dois, ponha o e-mail e a senha do passo anterior e clique em <b>Ligar</b>.</p>
+        <p>No Planner, abra <b>Ajustes</b>, desça até <b>Celular</b> e clique em <b>Ligar o celular</b>. São quatro campos:</p>
+        <ul class="campos-do-planner">
+          <li><b>Endereço do projeto:</b> com o projeto aberto no navegador, copie o endereço da página.</li>
+          <li><b>Chave pública:</b> em API Keys, copie a <b>Publishable key</b>. Ela começa com <b>sb_publishable</b>.</li>
+          <li><b>E-mail e senha:</b> os que você criou no passo anterior.</li></ul>
+        <p>Depois, clique em <b>Ligar</b>.</p>
         <p>A chave que começa com <b>sb_secret</b> é só sua. Ela nunca entra aqui, e o Planner recusa se você colar.</p>
-        <p><a class="botao" href="https://supabase.com/dashboard/project/_?showConnect=true" target="_blank" rel="noopener">Abrir o Connect</a></p></div>
-        <img src="imagens/ligar.webp" width="720" height="709" loading="lazy" alt="Os quatro campos em Ajustes, Celular: endereço do projeto, chave pública, e-mail e senha do usuário."></li>
+        <p><a class="botao" href="https://supabase.com/dashboard/project/_/settings/api-keys" target="_blank" rel="noopener">Abrir as API Keys</a></p></div>
+        <img src="imagens/ligar.webp" width="720" height="778" loading="lazy" alt="O passo a passo em Ajustes, Celular, com os campos do endereço do projeto e da chave pública."></li>
       <li><h3>Faça o código QR aparecer</h3>
         <p>Ainda em <b>Celular</b>, cole este endereço em <b>Endereço do site do celular</b>:</p>
         <p class="copia"><code id="site">https://igordev-exe.github.io/planner-celular/</code> <button class="botao" type="button" data-copiar="#site">Copiar</button></p></li>

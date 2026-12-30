@@ -68,6 +68,7 @@ nav a:hover{color:var(--ink)}
 .passos>li:not(:last-child)::after{content:"";position:absolute;left:22px;top:46px;bottom:14px;border-left:1px solid var(--rule)}
 .passos p{margin-top:12px;color:var(--muted);max-width:40em}
 .passos p b{color:var(--ink)}
+.campos-do-planner{margin:12px 0 0;padding-left:20px;color:var(--muted);max-width:40em}.campos-do-planner li{padding:4px 0}.campos-do-planner b{color:var(--ink)}
 .com-foto{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:clamp(24px,4vw,64px);align-items:start}
 .com-foto img{border:1px solid var(--rule);border-radius:12px;background:var(--surface)}
 .celular{position:relative}
