@@ -1,0 +1,16 @@
+# Junta as partes do instalador, confere cada arquivo e cria o lançamento.
+name: Lançar
+on: { push: { branches: [envio] } }
+permissions: { contents: write }
+jobs:
+  lancar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - run: |
+          cd partes
+          cat Instalar-Planner-2027.exe.* > Instalar-Planner-2027.exe
+          sha256sum -c SHA256.txt
+          gh release create v0.1.0 --target main --title "Planner 2027" --notes-file notas.md Instalar-Planner-2027.exe planner-2027.apk Planner.js SHA256.txt
+        env: { GH_TOKEN: "${{ github.token }}" }
