@@ -1,4 +1,5 @@
-# Junta as partes de cada programa, confere tudo e põe no lançamento.
+# Junta as partes de cada programa, confere tudo e só então mostra o lançamento.
+# A versão vem de partes/latest.yml, o arquivo que os programas instalados leem para se atualizar.
 name: Lançar
 on: { push: { branches: [envio] } }
 permissions: { contents: write }
@@ -9,10 +10,17 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - run: |
+          set -euo pipefail
           cd partes
           for f in *.00; do cat "${f%.00}".[0-9][0-9] > "${f%.00}"; done
           sha256sum -c SHA256.txt
-          gh release view v0.1.0 || gh release create v0.1.0 --target main --title "Planner 2027" --notes-file notas.md
-          gh release edit v0.1.0 --notes-file notas.md
-          gh release upload v0.1.0 --clobber $(awk '{print $2}' SHA256.txt) SHA256.txt
+          versao=$(sed -n 's/^version: *//p' latest.yml | tr -d "'\"\r")
+          [[ "$versao" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          soma=$(openssl dgst -sha512 -binary Instalar-Planner-2027.exe | base64 -w0)
+          grep -qF "$soma" latest.yml
+          # Um lançamento que já está no ar não muda: os programas podem estar baixando dele.
+          if [ "$(gh release view "v$versao" --json isDraft --jq .isDraft 2>/dev/null)" = false ]; then echo "v$versao já está no ar"; exit 1; fi
+          gh release view "v$versao" >/dev/null 2>&1 || gh release create "v$versao" --draft --target main --title "Planner 2027, versão $versao" --notes-file notas.md
+          gh release upload "v$versao" --clobber $(awk '{print $2}' SHA256.txt) SHA256.txt
+          gh release edit "v$versao" --draft=false --latest --notes-file notas.md
         env: { GH_TOKEN: "${{ github.token }}" }
